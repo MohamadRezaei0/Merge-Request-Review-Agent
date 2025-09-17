@@ -2,9 +2,9 @@ import logging
 from typing_extensions import Annotated
 from fastapi import APIRouter, Depends
 
-from app.api.core.dependencies import get_webhook_verifier
-from app.api.models.mr_event_model import MergeRequestEventModel
-from app.api.models.gitlab_webhook_headers_model import GitLabWebhookHeadersModel
+from app.core.dependencies import get_webhook_verifier
+from app.models.mr_event_model import MergeRequestEventModel
+from app.models.gitlab_webhook_headers_model import GitLabWebhookHeadersModel
 
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")

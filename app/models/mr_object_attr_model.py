@@ -1,9 +1,9 @@
 from pydantic import BaseModel, Field
 from typing import List, Literal, Optional
 
-from app.api.models.mr_label_model import MRLabelModel
-from app.api.models.mr_commit_model import MRCommitModel
-from app.api.models.gitlab_project_model import GitLabProjectModel
+from app.models.mr_label_model import MRLabelModel
+from app.models.mr_commit_model import MRCommitModel
+from app.models.gitlab_project_model import GitLabProjectModel
 
 
 class MRObjectAttributesModel(BaseModel):

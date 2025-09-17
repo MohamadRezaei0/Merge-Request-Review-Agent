@@ -1,5 +1,5 @@
 from functools import lru_cache
-from app.api.core.gitlab_webhook_verifier import GitLabWebhookVerifier
+from app.core.gitlab_webhook_verifier import GitLabWebhookVerifier
 
 
 @lru_cache(maxsize=1)
