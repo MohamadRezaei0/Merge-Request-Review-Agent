@@ -7,10 +7,10 @@ services:
     container_name: rbot
     ports:
       - "8080:8080"
-
     # for development
     volumes:
       - .:/workspace
+      - /Users/mohammad/Desktop/work/flutter-pose-estimation:/repo:ro
     command: >
       uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
 
