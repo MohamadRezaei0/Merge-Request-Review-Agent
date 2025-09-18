@@ -3,7 +3,7 @@ from typing import Optional
 from dotenv import load_dotenv
 
 from fastapi import Header, HTTPException, status
-from app.api.models.gitlab_webhook_headers_model import GitLabWebhookHeadersModel
+from app.models.gitlab_webhook_headers_model import GitLabWebhookHeadersModel
 
 
 class GitLabWebhookVerifier:

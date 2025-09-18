@@ -14,6 +14,9 @@ services:
     command: >
       uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
 
+# In order to use rbot in real gitlab webhooks,
+# you need to expose it to the internet using this tunnel service.
+# One way to do that is to use cloudflare tunnel.
   tunnel:
     image: cloudflare/cloudflared:latest
     container_name: cf-tunnel
