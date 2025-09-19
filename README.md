@@ -1,4 +1,4 @@
-# GitLab Merge Request Review Bot
+# GitLab Merge Request Review Agent
 
 This project implements a tool for **automated review of GitLab Merge Requests** using Large Language Model Agents.
 
