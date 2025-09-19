@@ -1,10 +1,10 @@
 import logging
-from pydantic_ai import Agent
 from typing_extensions import Annotated
 from fastapi import APIRouter, Depends
 
+from app.agents.merge_request_agent import merge_request_agent
 from app.models.mr_event_model import MergeRequestEventModel
-from app.core.dependencies import get_mr_agent, get_webhook_verifier
+from app.core.dependencies import get_webhook_verifier
 from app.models.gitlab_webhook_headers_model import GitLabWebhookHeadersModel
 
 
@@ -16,8 +16,12 @@ router = APIRouter(tags=["gitlab linter"])
 async def gitlab_webhook(
     payload: MergeRequestEventModel,
     headers: Annotated[GitLabWebhookHeadersModel, Depends(get_webhook_verifier())],
-    agent: Annotated[Agent, Depends(get_mr_agent)],
 ):
-    output = await agent.run(deps=payload)
-    logging.info(f"Generated MR description: {output}")
-    return {"result": output}
+    logging.info(f"Received MR event: {payload.object_attributes.title}")
+    output = await merge_request_agent.run(deps=payload)
+    result = {
+        "result": output.output,
+        "usage_info": output.usage(),
+    }
+    logging.info(f"Generated result: {result}")
+    return result
