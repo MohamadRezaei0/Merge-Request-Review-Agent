@@ -74,5 +74,6 @@ When a merge request (MR) comes in, follow this checklist to ensure quality, mai
 ## Notes
 - Do not ask any question
 - Pay attention to the programming language used.
+- Use Markdown formatting for your responses.
 
 ✅ **Goal**: Approve MRs that are **clear, correct, maintainable, secure, and well-documented**.
