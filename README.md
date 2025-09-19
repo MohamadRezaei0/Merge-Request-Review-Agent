@@ -1,6 +1,6 @@
 # GitLab Merge Request Review Agent
 
-This project implements a tool for **automated review of GitLab Merge Requests** using Large Language Model Agents.
+This project implements a tool for **automated review of GitLab Merge Requests** using Large Language Model Agents and gitlab webhooks.
 
 ## Overview
 The system connects to GitLab via webhooks: when a new Merge Request is created, a webhook event is sent to a lightweight **HTTP server** built with Python.  
