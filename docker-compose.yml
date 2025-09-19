@@ -9,10 +9,10 @@ services:
       - "8080:8080"
     # for development
     volumes:
-      - .:/workspace
       - /Users/mohammad/Desktop/work/flutter-pose-estimation:/repo:ro
-    command: >
-      uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
+    #   - .:/workspace
+    # command: >
+    #   uvicorn app.main:app --host 0.0.0.0 --port 8080 --reload
 
 # In order to use rbot in real gitlab webhooks,
 # you need to expose it to the internet using this tunnel service.
